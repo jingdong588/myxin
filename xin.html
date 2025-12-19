@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>跳动爱心 - 传递爱意</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 20, 147, 0.7);
+            background: linear-gradient(to right, #ff8a00, #e52e71);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            line-height: 1.5;
+        }
+
+        .heart-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px auto;
+            z-index: 5;
+        }
+
+        .heart {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background-color: #ff4757;
+            transform: rotate(45deg);
+            animation: heartbeat 1.2s infinite;
+            box-shadow: 0 0 40px #ff4757, 0 0 60px #ff4757, 0 0 80px #ff4757;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .heart:hover {
+            background-color: #ff2e43;
+            box-shadow: 0 0 60px #ff2e43, 0 0 80px #ff2e43, 0 0 100px #ff2e43;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background-color: #ff4757;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .heart:hover:before,
+        .heart:hover:after {
+            background-color: #ff2e43;
+        }
+
+        .heart:before {
+            top: -100px;
+            left: 0;
+        }
+
+        .heart:after {
+            top: 0;
+            left: -100px;
+        }
+
+        @keyframes heartbeat {
+            0% {
+                transform: rotate(45deg) scale(1);
+            }
+            5% {
+                transform: rotate(45deg) scale(1.1);
+            }
+            10% {
+                transform: rotate(45deg) scale(1.2);
+            }
+            15% {
+                transform: rotate(45deg) scale(1.3);
+            }
+            50% {
+                transform: rotate(45deg) scale(1.1);
+            }
+            100% {
+                transform: rotate(45deg) scale(1);
+            }
+        }
+
+        .pulse-effect {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 5px solid rgba(255, 71, 87, 0.7);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            z-index: 1;
+        }
+
+        .pulse-effect:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .pulse-effect:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .controls {
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .control-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            -webkit-appearance: none;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ff4757;
+            cursor: pointer;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 65, 108, 0.6);
+        }
+
+        .color-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .color-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid white;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .color-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .message {
+            margin-top: 30px;
+            text-align: center;
+            font-style: italic;
+            max-width: 600px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #ff4757;
+        }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart-bg {
+            position: absolute;
+            color: rgba(255, 71, 87, 0.2);
+            font-size: 20px;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .heart-container {
+                width: 250px;
+                height: 250px;
+            }
+
+            .heart, .heart:before, .heart:after {
+                width: 160px;
+                height: 160px;
+            }
+
+            .heart:before {
+                top: -80px;
+            }
+
+            .heart:after {
+                left: -80px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .controls {
+                padding: 15px;
+            }
+
+            .button-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            button {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="header">
+        <h1>❤️ 跳动的心 ❤️</h1>
+        <p class="subtitle">爱是生命的火焰，没有它，一切变成黑夜。点击爱心或调整设置，创造属于你的独特跳动效果。</p >
+    </div>
+
+    <div class="heart-container">
+        <div class="pulse-effect"></div>
+        <div class="pulse-effect"></div>
+        <div class="pulse-effect"></div>
+        <div class="heart" id="mainHeart"></div>
+    </div>
+
+    <div class="controls">
+        <div class="control-group">
+            <label for="speedControl">心跳速度：<span id="speedValue">1.2</span> 秒/次</label>
+            <input type="range" id="speedControl" min="0.5" max="3" step="0.1" value="1.2">
+        </div>
+
+        <div class="control-group">
+            <label for="sizeControl">爱心大小：<span id="sizeValue">200</span> 像素</label>
+            <input type="range" id="sizeControl" min="100" max="300" step="10" value="200">
+        </div>
+
+        <div class="button-group">
+            <button id="pauseBtn">暂停心跳</button>
+            <button id="resetBtn">重置设置</button>
+            <button id="randomBtn">随机效果</button>
+        </div>
+
+        <p style="margin-top: 15px; font-weight: 600;">选择爱心颜色：</p >
+        <div class="color-buttons">
+            <div class="color-btn" style="background-color: #ff4757;" data-color="#ff4757"></div>
+            <div class="color-btn" style="background-color: #ff6b81;" data-color="#ff6b81"></div>
+            <div class="color-btn" style="background-color: #ffa502;" data-color="#ffa502"></div>
+            <div class="color-btn" style="background-color: #2ed573;" data-color="#2ed573"></div>
+            <div class="color-btn" style="background-color: #1e90ff;" data-color="#1e90ff"></div>
+            <div class="color-btn" style="background-color: #9c88ff;" data-color="#9c88ff"></div>
+            <div class="color-btn" style="background-color: #ff9ff3;" data-color="#ff9ff3"></div>
+            <div class="color-btn" style="background-color: #f368e0;" data-color="#f368e0"></div>
+        </div>
+    </div>
+
+    <div class="message" id="loveMessage">
+        "爱不是彼此凝视，而是一起朝着同一个方向看。愿这颗跳动的心，为你带来温暖与力量。"
+    </div>
+
+    <div class="footer">
+        <p>❤️ 跳动爱心效果 | 用代码传递爱意 ❤️</p >
+        <p>刷新页面或点击"随机效果"按钮获得不同体验</p >
+    </div>
+
+    <script>
+        // 获取DOM元素
+        const heart = document.getElementById('mainHeart');
+        const speedControl = document.getElementById('speedControl');
+        const sizeControl = document.getElementById('sizeControl');
+        const speedValue = document.getElementById('speedValue');
+        const sizeValue = document.getElementById('sizeValue');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const randomBtn = document.getElementById('randomBtn');
+        const colorButtons = document.querySelectorAll('.color-btn');
+        const heartsBg = document.getElementById('heartsBg');
+        const loveMessage = document.getElementById('loveMessage');
+
+        // 预定义的爱心消息
+        const messages = [
+            "爱是生命的火焰，没有它，一切变成黑夜。",
+            "爱不是彼此凝视，而是一起朝着同一个方向看。",
+            "世界上最美好的事，莫过于爱与被爱。",
+            "真正的爱，在放弃个人的幸福之后才能产生。",
+            "爱是理解的别名。",
+            "爱是自然而来的，不是买得到的。",
+            "爱如果为利己而爱，这个爱就不是真爱，而是一种欲。",
+            "爱是恒久忍耐，又有恩慈；爱是不嫉妒；爱是不自夸，不张狂。",
+            "爱就是充实了的生命，正如盛满了酒的酒杯。",
+            "爱之花开放的地方，生命便能欣欣向荣。"
+        ];
+
+        // 创建背景爱心
+        function createBackgroundHearts() {
+            for (let i = 0; i < 30; i++) {
+                const heartBg = document.createElement('div');
+                heartBg.classList.add('heart-bg');
+                heartBg.innerHTML = '❤';
+                heartBg.style.left = Math.random() * 100 + 'vw';
+                heartBg.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heartBg.style.animationDuration = (Math.random() * 20 + 10) + 's';
+                heartBg.style.animationDelay = Math.random() * 5 + 's';
+                heartsBg.appendChild(heartBg);
+            }
+        }
+
+        // 更新心跳速度
+        function updateSpeed() {
+            const speed = speedControl.value;
+            speedValue.textContent = speed;
+            heart.style.animationDuration = speed + 's';
+
+            // 同时更新脉冲效果的动画速度
+            const pulseEffects = document.querySelectorAll('.pulse-effect');
+            pulseEffects.forEach(effect => {
+                effect.style.animationDuration = (speed * 1.67) + 's';
+            });
+        }
+
+        // 更新爱心大小
+        function updateSize() {
+            const size = sizeControl.value;
+            sizeValue.textContent = size;
+
+            // 更新爱心大小
+            heart.style.width = size + 'px';
+            heart.style.height = size + 'px';
+
+            // 更新伪元素大小
+            const beforeAfter = `
+                width: ${size}px;
+                height: ${size}px;
+            `;
+
+            // 应用新大小到伪元素
+            document.styleSheets[0].addRule('.heart:before', beforeAfter);
+            document.styleSheets[0].addRule('.heart:after', beforeAfter);
+
+            // 更新伪元素位置
+            document.styleSheets[0].addRule('.heart:before', `top: -${size/2}px;`);
+            document.styleSheets[0].addRule('.heart:after', `left: -${size/2}px;`);
+
+            // 更新脉冲效果大小
+            const pulseEffects = document.querySelectorAll('.pulse-effect');
+            pulseEffects.forEach(effect => {
+                effect.style.width = size + 'px';
+                effect.style.height = size + 'px';
+            });
+        }
+
+        // 切换心跳状态
+        function toggleHeartbeat() {
+            if (heart.style.animationPlayState === 'paused') {
+                heart.style.animationPlayState = 'running';
+                pauseBtn.textContent = '暂停心跳';
+
+                // 恢复脉冲效果
+                const pulseEffects = document.querySelectorAll('.pulse-effect');
+                pulseEffects.forEach(effect => {
+                    effect.style.animationPlayState = 'running';
+                });
+            } else {
+                heart.style.animationPlayState = 'paused';
+                pauseBtn.textContent = '恢复心跳';
+
+                // 暂停脉冲效果
+                const pulseEffects = document.querySelectorAll('.pulse-effect');
+                pulseEffects.forEach(effect => {
+                    effect.style.animationPlayState = 'paused';
+                });
+            }
+        }
+
+        // 重置所有设置
+        function resetSettings() {
+            speedControl.value = 1.2;
+            sizeControl.value = 200;
+            updateSpeed();
+            updateSize();
+            changeHeartColor('#ff4757');
+            heart.style.animationPlayState = 'running';
+            pauseBtn.textContent = '暂停心跳';
+
+            // 恢复脉冲效果
+            const pulseEffects = document.querySelectorAll('.pulse-effect');
+            pulseEffects.forEach(effect => {
+                effect.style.animationPlayState = 'running';
+            });
+
+            // 显示默认消息
+            loveMessage.textContent = messages[1];
+        }
+
+        // 随机效果
+        function randomEffect() {
+            // 随机速度
+            const randomSpeed = (Math.random() * 2.5 + 0.5).toFixed(1);
+            speedControl.value = randomSpeed;
+            updateSpeed();
+
+            // 随机大小
+            const randomSize = Math.floor(Math.random() * 21) * 10 + 100;
+            sizeControl.value = randomSize;
+            updateSize();
+
+            // 随机颜色
+            const colors = ['#ff4757', '#ff6b81', '#ffa502', '#2ed573', '#1e90ff', '#9c88ff', '#ff9ff3', '#f368e0'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            changeHeartColor(randomColor);
+
+            // 随机消息
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            loveMessage.textContent = randomMessage;
+
+            // 确保心跳在运行
+            heart.style.animationPlayState = 'running';
+            pauseBtn.textContent = '暂停心跳';
+
+            // 恢复脉冲效果
+            const pulseEffects = document.querySelectorAll('.pulse-effect');
+            pulseEffects.forEach(effect => {
+                effect.style.animationPlayState = 'running';
+            });
+        }
+
+        // 改变爱心颜色
+        function changeHeartColor(color) {
+            heart.style.backgroundColor = color;
+            heart.style.boxShadow = `0 0 40px ${color}, 0 0 60px ${color}, 0 0 80px ${color}`;
+
+            // 更新伪元素颜色
+            document.styleSheets[0].addRule('.heart:before', `background-color: ${color};`);
+            document.styleSheets[0].addRule('.heart:after', `background-color: ${color};`);
+
+            // 更新脉冲效果颜色
+            const pulseEffects = document.querySelectorAll('.pulse-effect');
+            pulseEffects.forEach(effect => {
+                effect.style.borderColor = color.replace(')', ', 0.7)').replace('rgb', 'rgba');
+            });
+
+            // 更新悬停效果
+            const hoverColor = adjustColor(color, -30);
+            document.styleSheets[0].addRule('.heart:hover', `background-color: ${hoverColor}; box-shadow: 0 0 60px ${hoverColor}, 0 0 80px ${hoverColor}, 0 0 100px ${hoverColor};`);
+            document.styleSheets[0].addRule('.heart:hover:before, .heart:hover:after', `background-color: ${hoverColor};`);
+        }
+
+        // 调整颜色亮度
+        function adjustColor(color, amount) {
+            let usePound = false;
+
+            if (color[0] === "#") {
+                color = color.slice(1);
+                usePound = true;
+            }
+
+            const num = parseInt(color, 16);
+            let r = (num >> 16) + amount;
+            let g = ((num >> 8) & 0x00FF) + amount;
+            let b = (num & 0x0000FF) + amount;
+
+            r = Math.min(Math.max(0, r), 255);
+            g = Math.min(Math.max(0, g), 255);
+            b = Math.min(Math.max(0, b), 255);
+
+            return (usePound ? "#" : "") + (b | (g << 8) | (r << 16)).toString(16).padStart(6, '0');
+        }
+
+        // 点击爱心时改变颜色
+        heart.addEventListener('click', function() {
+            const colors = ['#ff4757', '#ff6b81', '#ffa502', '#2ed573', '#1e90ff', '#9c88ff', '#ff9ff3', '#f368e0'];
+            const currentColor = heart.style.backgroundColor;
+            const currentColorHex = rgbToHex(currentColor);
+            let newColor;
+
+            do {
+                newColor = colors[Math.floor(Math.random() * colors.length)];
+            } while (newColor === currentColorHex && colors.length > 1);
+
+            changeHeartColor(newColor);
+        });
+
+        // RGB转十六进制
+        function rgbToHex(rgb) {
+            if (!rgb) return '#ff4757';
+
+            const result = rgb.match(/\d+/g);
+            if (!result) return '#ff4757';
+
+            const r = parseInt(result[0]);
+            const g = parseInt(result[1]);
+            const b = parseInt(result[2]);
+
+            return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+        }
+
+        // 事件监听
+        speedControl.addEventListener('input', updateSpeed);
+        sizeControl.addEventListener('input', updateSize);
+        pauseBtn.addEventListener('click', toggleHeartbeat);
+        resetBtn.addEventListener('click', resetSettings);
+        randomBtn.addEventListener('click', randomEffect);
+
+        // 颜色按钮事件
+        colorButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const color = this.getAttribute('data-color');
+                changeHeartColor(color);
+            });
+        });
+
+        // 初始化
+        window.addEventListener('DOMContentLoaded', function() {
+            createBackgroundHearts();
+            updateSpeed();
+            updateSize();
+
+            // 每10秒更换一次消息
+            setInterval(() => {
+                const randomIndex = Math.floor(Math.random() * messages.length);
+                loveMessage.textContent = messages[randomIndex];
+            }, 10000);
+        });
+    </script>
+</body>
+</html>
